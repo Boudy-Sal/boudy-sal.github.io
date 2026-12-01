@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdallah Al-Salahat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a refined, high-end portfolio; quiet confidence, nothing playful
+   IDEA a private gallery at night: each project hung in its own room under a single light
+   PICTURE three phones on display in the hero; each game hung as a large framed piece in alternating rows
+   COLOUR deep navy grounds in three depths, ivory ink, champagne hairlines and accents, pale steel blue support
+   TYPE Cormorant Garamond for display, Manrope for text
+   LAYOUT huge serif name over text left / phones right; projects as alternating image-text rows; phone stacks */
+:root{color-scheme:dark;--bg:#08142e;--bg2:#0a1938;--bg3:#0d1f45;--deep:#050c1f;--ink:#f3efe6;--mute:#a7b1c7;--line:rgba(205,180,138,.22);--gold:#cdb48a;--sky:#9dbbe6;--acc:#ff7a59;--mint:#5fe0b5;--g2:#e8b95a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Manrope,system-ui,sans-serif;font-weight:400;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,video{max-width:100%;display:block}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.02;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(56px,9.5vw,136px)}
+h2{font-size:clamp(40px,5.2vw,72px);margin-bottom:24px}
+h3{font-size:clamp(24px,2.2vw,30px);margin-bottom:8px}
+p{margin:0 0 14px;max-width:60ch}
+.band{padding-block:clamp(72px,10vw,160px);padding-inline:max(6vw,20px)}
+.in{max-width:1400px;margin-inline:auto}
+.b2{background:var(--bg2)}.b3{background:var(--bg3)}.bd{background:var(--deep)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--deep) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:6px 38px;flex-wrap:wrap;padding:18px max(6vw,20px)}
+nav .me{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:24px;text-decoration:none;margin-right:auto}
+nav a.l{text-decoration:none;color:var(--mute);font-size:15px;padding:10px 0;transition:color .2s}
+nav a.l:hover{color:var(--gold)}
+:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+.lead{font-size:clamp(18px,1.7vw,22px);color:var(--mute);line-height:1.65;max-width:42ch;font-weight:300}
+.tag{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:var(--gold);display:block;margin-bottom:14px}
+.rule{display:block;width:72px;height:1px;background:var(--gold);margin:28px 0}
+.btns{display:flex;flex-wrap:wrap;gap:16px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 30px;border-radius:2px;background:var(--ink);color:var(--deep);font-weight:600;font-size:15px;letter-spacing:.02em;text-decoration:none;white-space:nowrap;border:1px solid var(--ink);transition:background .25s,color .25s}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn.o{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.o:hover{border-color:var(--gold);color:var(--gold)}
+.hero{background:radial-gradient(90% 80% at 75% 20%,#14306b 0,var(--bg) 60%,var(--deep) 100%);padding-top:clamp(50px,7vw,110px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,4vw,60px);align-items:center;margin-top:clamp(10px,2vw,24px)}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.stage svg{width:100%;height:auto;display:block}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(40px,6vw,90px);border-top:1px solid var(--line)}
+.stats div{padding:28px 24px 0 0}
+.stats div+div{padding-left:24px;border-left:1px solid var(--line)}
+.stats b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(30px,3.4vw,46px);line-height:1.1;color:var(--ink)}
+.stats span{color:var(--mute);font-size:14px}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(36px,6vw,110px);align-items:center}
+.proj.flip>:first-child{order:2}
+.feat{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--line)}
+.feat li{padding:13px 0;border-bottom:1px solid var(--line);color:var(--mute);font-size:15px}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,26px);align-items:end}
+.phones>:nth-child(2){transform:translateY(-36px)}
+.slot{position:relative;margin:0;border-radius:4px;overflow:hidden;background:linear-gradient(160deg,#112650,#081633);border:1px solid var(--line)}
+.phones .slot{border-radius:26px;border-color:rgba(205,180,138,.35)}
+.slot.full{border:0;background:none}
+.slot img,.slot video{width:100%;height:100%;object-fit:cover}
+.slot .ph{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:18px;gap:10px;color:var(--mute);font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px}
+.slot .ph svg{width:30px;height:30px;margin:0 auto;opacity:.45;color:var(--gold)}
+.web{border-radius:4px;overflow:hidden;border:1px solid var(--line);background:var(--deep);box-shadow:0 40px 80px -40px #000}
+.web .bar{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.web .bar i{width:10px;height:10px;border-radius:50%;border:1px solid var(--line)}
+.web .bar span{margin-left:12px;flex:1;font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+.web .slot{border-radius:0;border:0}
+.grow{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(36px,6vw,110px);align-items:center;padding-block:clamp(56px,7vw,110px);border-top:1px solid var(--line)}
+.grow:first-of-type{border-top:0;padding-top:clamp(20px,3vw,40px)}
+.grow.flip>.art{order:2}
+.art{display:block;position:relative;text-decoration:none}
+.art svg{width:100%;height:auto;display:block;aspect-ratio:16/10;border:1px solid var(--line)}
+.art::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--line);z-index:-1}
+.grow.flip .art::after{inset:14px 14px -14px -14px}
+.grow .num{font-family:"Cormorant Garamond",serif;font-size:clamp(70px,8vw,120px);line-height:.8;color:transparent;-webkit-text-stroke:1px var(--gold);display:block;margin-bottom:18px}
+.grow h3{font-size:clamp(36px,4vw,58px);margin-bottom:16px}
+.gmeta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px;margin:28px 0 6px;padding-top:22px;border-top:1px solid var(--line);font-size:15px}
+.gmeta b{display:block;color:var(--gold);font-weight:500;font-size:13px}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(36px,6vw,110px)}
+.job{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:6px 30px;padding:28px 0;border-top:1px solid var(--line)}
+.job .d{color:var(--gold);font-size:15px;white-space:nowrap;padding-top:6px}
+.job p{color:var(--mute);margin:0;font-size:16px}
+.certs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:40px}
+.cert{padding:28px;border:1px solid rgba(205,180,138,.45);background:linear-gradient(160deg,rgba(205,180,138,.10),transparent 70%)}
+.cert b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:32px;display:block;margin:6px 0 2px}
+.cert span{color:var(--mute);font-size:14px}
+.cert .tag{font-size:18px;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:0;margin:8px 0 40px;border-top:1px solid var(--line)}
+.tags span{padding:10px 22px 10px 0;font-size:15px;color:var(--mute)}
+.tags span:not(:last-child)::after{content:"·";margin-left:22px;color:var(--gold)}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.mini div{border-top:1px solid var(--line);padding-top:18px}
+.mini p{color:var(--mute);font-size:15px;margin:0}
+footer{background:var(--deep)}
+.big{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(52px,8vw,118px);line-height:1;letter-spacing:-.01em;margin:0 0 30px}
+.big em{color:var(--gold)}
+.contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.contact>*{display:block;padding:28px 24px 28px 0;text-decoration:none;font-size:19px;overflow-wrap:anywhere}
+.contact>*+*{padding-left:24px;border-left:1px solid var(--line)}
+.contact small{display:block;color:var(--gold);font-size:13px;margin-bottom:6px}
+.contact a:hover{color:var(--gold)}
+.fine{color:var(--mute);font-size:13px;margin-top:60px}
+.cs{display:none}.cs.on{display:block}
+.mm{--k:var(--acc);--k2:var(--mint);--k3:var(--gold)}
+.mz{--k:var(--gold);--k2:var(--sky);--k3:var(--gold)}
+.back{color:var(--mute);text-decoration:none;font-size:15px;display:inline-block;padding:10px 0;margin-bottom:18px}
+.back:hover{color:var(--gold)}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:44px 0;border-block:1px solid var(--line)}
+.meta div{padding:22px 20px 22px 0}
+.meta div+div{padding-left:20px;border-left:1px solid var(--line)}
+.meta b{display:block;font-size:13px;color:var(--gold);font-weight:500}
+.status{color:var(--ink)}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px;border-top:1px solid var(--line)}
+.rulebox{padding:30px 28px 10px 0}
+.rulebox+.rulebox{padding-left:28px;border-left:1px solid var(--line)}
+.rulebox b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(30px,3vw,42px);display:block;margin-bottom:10px;color:var(--k)}
+.rulebox p{margin:0;color:var(--mute)}
+.hl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;border-top:1px solid var(--line);padding-top:30px}
+.hl p{margin:0;color:var(--mute);font-size:16px}
+.rail{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.rail>*{flex:0 0 clamp(250px,30vw,370px);scroll-snap-align:start}
+.railnav{display:flex;gap:10px;justify-content:flex-end;margin:-8px 0 18px}
+.railnav button{width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}
+.railnav button:hover{border-color:var(--gold);color:var(--gold)}
+.ch h3{margin-top:18px}.ch p{color:var(--mute);margin:0;font-size:15px}
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.ba .t{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;margin-bottom:12px;color:var(--gold)}
+.sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sw div{padding:30px 0 0;border-top:6px solid var(--c);font-size:16px;color:var(--mute)}
+.sw b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(30px,3vw,40px);display:block;color:var(--ink)}
+.steps{display:grid;gap:clamp(48px,6vw,90px);counter-reset:s}
+.step{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(24px,5vw,80px);align-items:center}
+.step h3{font-size:clamp(28px,2.8vw,38px)}
+.step h3::before{counter-increment:s;content:counter(s,upper-roman) ".";display:block;font-style:italic;color:var(--gold);font-size:22px;margin-bottom:8px}
+.step p{color:var(--mute);margin:0}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.boss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.boss article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:center;padding:22px 0;border-top:1px solid var(--line)}
+.boss p{color:var(--mute);margin:0;font-size:16px}
+.boss small{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gold);font-size:19px;display:block;margin-bottom:4px}
+.next{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+@media(max-width:1000px){.hgrid,.proj,.cols,.grow{grid-template-columns:minmax(0,1fr)}.proj.flip>:first-child,.grow.flip>.art{order:0}.boss{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.meta div:nth-child(3){padding-left:0;border-left:0}.hl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.step,.ba,.certs,.contact,.rules{grid-template-columns:minmax(0,1fr)}.contact>*+*,.rulebox+.rulebox{padding-left:0;border-left:0;border-top:1px solid var(--line)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){padding-left:0;border-left:0}.feat{grid-template-columns:minmax(0,1fr)}.art::after{display:none}}
+@media(max-width:600px){nav a.l[href="#games"],nav a.l[href="#about"]{display:none}.mini,.sw,.meta,.gmeta{grid-template-columns:minmax(0,1fr)}.meta div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}.boss article{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}.phones>:nth-child(2){transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{display:none}}
+.ph3::after{display:none}
+.phones.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.phones.five>:nth-child(2n){transform:translateY(-28px)}
+.caps{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--mute);font-size:19px;margin-top:22px}
+@media(max-width:720px){.phones.five{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.phones.five>*{flex:0 0 46%;scroll-snap-align:start;transform:none!important}}
+.one{max-width:300px;margin-inline:auto;width:100%}
+.one .slot{border-radius:26px}
+.stage{position:relative;aspect-ratio:900/640;width:100%}
+.stage .floor{position:absolute;left:8%;right:2%;bottom:0;height:9%;border-radius:50%;background:#020818;opacity:.55;filter:blur(14px)}
+.dev{position:absolute;background:#050b1c;border:2px solid #2a4590;box-shadow:10px 18px 30px rgba(2,8,24,.6);overflow:hidden}
+.dev img{width:100%;height:100%;object-fit:cover;display:block}
+.dev.land{left:22%;top:2%;width:76%;height:56%;padding:1.4%;border-radius:22px}
+.dev.land img{border-radius:14px}
+.dev.p1{left:0;top:22%;width:26%;height:78%;padding:1%;border-radius:22px}
+.dev.p2{left:74%;top:30%;width:24%;height:70%;padding:1%;border-radius:22px}
+.dev.p1 img,.dev.p2 img{border-radius:14px}
+.slot img,.dev img{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(3,7,18,.94);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:6px;box-shadow:0 30px 80px #000}
+.lb button{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--deep);color:var(--ink);font-size:22px;cursor:pointer}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="me" href="#home">Abdallah Al-Salahat</a>
+  <a class="l" href="#work">Work</a>
+  <a class="l" href="#games">Games</a>
+  <a class="l" href="#about">About</a>
+  <a class="l" href="#contact">Contact</a>
+</div></nav>
+
+<!-- HOME -->
+<main id="home" class="cs on">
+  <section class="band hero"><div class="in">
+    <span class="tag">Mobile developer &amp; certified Flutter developer, Amman</span>
+    <h1>Abdallah <em>Al-Salahat</em></h1>
+    <div class="hgrid">
+      <div>
+        <span class="rule"></span><p class="lead">I build Flutter apps that ship to the App Store and Google Play, and games I design, draw and code myself.</p>
+        <div class="btns"><a class="btn" href="#work">See my work &rarr;</a><a class="btn o" href="#contact">Get in touch</a></div>
+      </div>
+      <div class="stage" role="img" aria-label="The Cypher Urban Roastery home screen, M&amp;M at the card table and the Maze Run home screen">
+        <div class="floor"></div>
+        <div class="dev land"><img src="media/mm-hero.png" alt=""></div>
+        <div class="dev p1"><img src="media/cr-home.png" alt=""></div>
+        <div class="dev p2"><img src="media/mz-home.png" alt=""></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div><b>iOS + Android</b><span>Roastery app, live in both stores</span></div>
+      <div><b>bycypher.com</b><span>E-commerce website I develop</span></div>
+      <div><b>3 games</b><span>Designed and built solo</span></div>
+      <div><b>2 certificates</b><span>Flutter and Adobe Illustrator</span></div>
+    </div>
+  </div></section>
+
+  <section class="band b2" id="work"><div class="in proj">
+    <div>
+      <span class="tag">Live on the App Store and Google Play</span>
+      <h2>Cypher Urban Roastery app</h2>
+      <p class="lead">The shopping app for a Dubai specialty coffee roaster. Customers browse the coffee, order it, and keep up with new releases and offers.</p>
+      <ul class="feat">
+        <li>Delivery addresses synced with the web account</li>
+        <li>Coffee collections and product pages</li>
+        <li>Smart search</li>
+        <li>Biometric login</li>
+        <li>Product sharing</li>
+        <li>Special requests on the cart</li>
+        <li>Full English &amp; Arabic language support</li>
+        <li>Regular releases, now on v1.5.7</li>
+      </ul>
+      <div class="btns">
+        <a class="btn" href="https://apps.apple.com/app/cypher-urban-roastery/id6756801257">App Store &rarr;</a>
+        <a class="btn o" href="https://play.google.com/store/apps/details?id=com.cypher.roastery">Google Play &rarr;</a>
+      </div>
+    </div>
+    <div class="phones">
+      <div data-slot="cr-1" data-r="9/19.5" data-l="Roastery app home screen"></div>
+      <div data-slot="cr-2" data-r="9/19.5" data-l="Roastery app product page"></div>
+      <div data-slot="cr-3" data-r="9/19.5" data-l="Roastery app cart with special requests"></div>
+    </div>
+  </div></section>
+
+  <section class="band b3"><div class="in proj flip">
+    <div>
+      <span class="tag">Website development</span>
+      <h2>bycypher.com</h2>
+      <p class="lead">I'm responsible for developing Cypher's online store: coffee, brewing gear and subscriptions, a coffee academy with classes, and worldwide delivery.</p>
+      <ul class="feat">
+        <li>Shop, collections and exclusives</li>
+        <li>Coffee and machine subscriptions</li>
+        <li>Academy classes and workshops</li>
+        <li>Wholesale and class inquiries</li>
+      </ul>
+      <div class="btns"><a class="btn" href="https://www.bycypher.com/">Visit bycypher.com &rarr;</a></div>
+    </div>
+    <div class="web"><div class="bar"><i></i><i></i><i></i><span>bycypher.com</span></div><div data-slot="cy-web" data-r="3024/1794" data-l="bycypher.com home page"></div></div>
+  </div></section>
+
+  <section class="band" id="games"><div class="in">
+    <span class="tag">Personal projects</span>
+    <h2>Games I'm building</h2>
+    <p class="lead">Solo projects. I design the rules, make the art and write the code.</p>
+
+    <div class="grow">
+      <div class="art"><span id="mmcover"></span></div>
+      <div>
+        <span class="num">I</span>
+        <h3>M&amp;M, The Card Lounge</h3>
+        <p class="lead">A card game played with family and friends, built for phones. Ask for a number, guess how many, name the suits. Play online with your friends, up to 6 players at the table.</p>
+        <div class="gmeta"><div><b>Platform</b>Flutter, iOS and Android</div><div><b>Craft</b>Six 3D characters, made in Blender</div><div><b>Role</b>Design, art direction, development</div><div><b>Status</b>In development, 2026</div></div>
+      </div>
+    </div>
+
+    <div class="grow flip">
+      <a class="art ph3" href="#maze-run" aria-label="Maze Run case study"><div class="phones"><div data-slot="mz-home" data-r="9/19.5" data-l="Maze Run home screen"></div><div data-slot="mz-play" data-r="9/19.5" data-l="Maze Run gameplay in Sunken Reef"></div><div data-slot="mz-bossscreen" data-r="9/19.5" data-l="Yooly boss profile"></div></div></a>
+      <div>
+        <span class="num">II</span>
+        <h3>Maze Run</h3>
+        <p class="lead">Collect the keys, unlock the exit, escape the hunters. Ten worlds, each ruled by a boss with its own power, ending with one that becomes all of them.</p>
+        <div class="gmeta"><div><b>Platform</b>Flutter + Flame, iPhone</div><div><b>Worlds</b>10, each with its own boss</div><div><b>3D characters</b>Being built in Blender</div><div><b>Scratches</b>Created on iPad</div><div><b>Role</b>Design, art direction, illustration, development</div><div><b>Status</b>In development, 2026</div></div>
+        <div class="btns"><a class="btn" href="#maze-run">View case study &rarr;</a></div>
+      </div>
+    </div>
+
+    <div class="grow">
+      <div class="art"><div data-slot="ci-cover" data-r="914/511" data-l="Cozy Island gameplay"></div></div>
+      <div>
+        <span class="num">III</span>
+        <h3>Cozy Island</h3>
+        <p class="lead">A cozy life game on your own island. Fish, farm and earn coins, then upgrade your island as the days and seasons pass.</p>
+        <div class="gmeta"><div><b>Platform</b>Windows, iOS and Android</div><div><b>World</b>3D island with a day, time and season clock</div><div><b>Role</b>Design, development</div><div><b>Status</b>Not finished</div></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="band b2" id="about"><div class="in cols">
+    <div>
+      <h2>Experience</h2>
+      <div class="job"><span class="d">Feb 2024 – now</span><div><h3>E-commerce Development Manager</h3><p>Cypher Urban, Dubai. Built and ship the Cypher Urban Roastery app for iOS and Android, develop bycypher.com, and lead cross-functional teams on design, development and launch.</p></div></div>
+      <div class="job"><span class="d">May – Aug 2024</span><div><h3>Flutter Developer Intern</h3><p>The Hope International Company, Amman. Cross-platform apps in Flutter with direct mentorship.</p></div></div>
+      <div class="job"><span class="d">Jul – Aug 2023</span><div><h3>Flutter Developer Intern</h3><p>ProgressSoft Corporation, Amman. Software development in Flutter alongside senior engineers.</p></div></div>
+      <div class="job"><span class="d">2019 – 2023</span><div><h3>BSc Computer Science</h3><p>Applied Science Private University, Amman.</p></div></div>
+    </div>
+    <div>
+      <h2>Certified</h2>
+      <div class="certs">
+        <div class="cert"><span class="tag">Certified in</span><b>Flutter</b><span>Cross-platform mobile development</span></div>
+        <div class="cert"><span class="tag">Certified in</span><b>Adobe Illustrator</b><span>Vector design and illustration</span></div>
+      </div>
+      <span class="tag">Toolkit</span>
+      <div class="tags"><span>Flutter</span><span>Dart</span><span>Firebase</span><span>Flame</span><span>Blender</span><span>Figma</span><span>Illustrator</span><span>iPad illustration</span><span>Android Studio</span><span>VS Code</span></div>
+      <span class="tag">Earlier apps</span>
+      <div class="mini">
+        <div><h3>iMental</h3><p>Connects people with specialists by video, voice and chat to manage life stress.</p></div>
+        <div><h3>Dawakom</h3><p>A guide to medicines and their side effects, plus hospitals, pharmacies and clinics.</p></div>
+      </div>
+    </div>
+  </div></section>
+</main>
+
+<!-- MAZE RUN -->
+<main id="maze-run" class="cs mz">
+  <section class="band hero"><div class="in">
+    <a class="back" href="#games">&larr; All work</a>
+    <h1>Maze Run</h1>
+    <p class="lead" style="margin-top:22px">Grab the keys, unlock the exit, outrun the villains. Ten worlds, each guarded by a boss with a power of its own.</p>
+    <div class="meta">
+      <div><b>Role</b>Game design, art direction, illustration, development</div>
+      <div><b>Platform</b>Flutter + Flame, tested on iPhone</div>
+      <div><b>Tools</b>Flutter / Dart, Flame, iPad, Python</div>
+      <div><b>Status</b>In development, 2026</div>
+    </div>
+    <div class="phones five"><div data-slot="mz-loading" data-r="9/19.5" data-l="Loading screen"></div><div data-slot="mz-home" data-r="9/19.5" data-l="Home screen"></div><div data-slot="mz-play" data-r="9/19.5" data-l="Gameplay"></div><div data-slot="mz-bossscreen" data-r="9/19.5" data-l="Boss profile"></div><div data-slot="mz-worlds" data-r="9/19.5" data-l="World select"></div></div>
+    <p class="caps">Loading, home, gameplay in Sunken Reef, Yooly's boss profile and world select.</p>
+  </div></section>
+
+  <section class="band b2"><div class="in">
+    <h2>Ten worlds</h2>
+    <p class="lead">Every world has its own look and its own rules, and each one ends with a boss.</p>
+    <div class="railnav"><button data-rail="mzw" data-d="-1" aria-label="Previous">&larr;</button><button data-rail="mzw" data-d="1" aria-label="Next">&rarr;</button></div>
+    <div class="rail" id="mzw"></div>
+  </div></section>
+
+  <section class="band"><div class="in">
+    <h2>Bosses with a signature move</h2>
+    <p class="lead" style="margin-bottom:30px">Every boss gets stronger as you collect keys, so each key is a risk worth taking.</p>
+    <div class="boss" id="mzb"></div>
+  </div></section>
+
+  <section class="band b3"><div class="in">
+    <h2>From drawing to 3D</h2>
+    <p class="lead" style="margin-bottom:30px">Every boss starts as scratches on iPad, then gets rebuilt as a 3D character in Blender. Here is Yooly, king of the deep.</p>
+    <div class="ba">
+      <div><div class="t">The drawing</div><div data-slot="mz-ba-before" data-r="1/1" data-l="Yooly drawing"></div></div>
+      <div><div class="t">In Blender</div><div data-slot="mz-ba-after" data-r="1/1" data-l="Yooly 3D render from Blender"></div></div>
+    </div>
+  </div></section>
+
+  <section class="band b2"><div class="in">
+    <h2>How it came together</h2>
+    <div class="steps" style="margin-top:30px">
+      <div class="step"><div><h3>Idea and rules</h3><p>A maze, keys, a locked exit and villains on your trail.</p></div><div class="one"><div data-slot="mz-play" data-r="9/19.5" data-l="Maze Run gameplay"></div></div></div>
+      <div class="step"><div><h3>Drawing the cast</h3><p>Every character and boss came from a scratch on iPad, each with a normal and an angry version for its profile page.</p></div><div class="ba"><div data-slot="mz-p2a" data-r="1/1" data-l="Mutchup, normal"></div><div data-slot="mz-p2b" data-r="1/1" data-l="Mutchup, angry"></div></div></div>
+      <div class="step"><div><h3>World by world</h3><p>Each world's map art and its boss designed as a pair. Here, Mutchup haunts the Darkness.</p></div><div data-slot="mz-p4" data-r="4/3" data-l="Mutchup in the Darkness world"></div></div>
+      <div class="step"><div><h3>What's next</h3><p>More is coming! Try to escape with your friends!</p></div><div data-slot="mz-p5" data-r="3219/1296" data-l="All ten Maze Run world maps"></div></div>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="in next"><a class="btn o" href="#games">&larr; Back to all work</a><a class="btn" href="#contact">Get in touch &rarr;</a></div></section>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-label="Full size image"><button type="button" aria-label="Close">&times;</button><img alt=""></div>
+<footer class="band" id="contact"><div class="in">
+  <p class="big">Let's build <em>something.</em></p>
+  <p class="lead" style="margin-bottom:36px">Open to mobile app and game development work. Based in Amman, Jordan.</p>
+  <div class="contact">
+    <a href="mailto:alsalahat.aa@gmail.com"><small>Email</small>alsalahat.aa@gmail.com</a>
+    <div><small>Phone</small>+962 79 392 2322</div>
+    <a href="https://www.linkedin.com/in/abdallah-alsalahat"><small>LinkedIn</small>abdallah-alsalahat</a>
+  </div>
+  <p class="fine">© 2026 Abdallah Al-Salahat</p>
+</div></footer>
+
+<script>
+{
+/* Media: set a file path per slot, e.g. "media/mm-hero.png" or ".mp4". Empty shows a labelled frame. */
+const MEDIA={"cr-1":"media/cr-home.png","cr-2":"media/cr-product.png","cr-3":"media/cr-cart.png","cy-web":"media/cy-web.png","ci-cover":"media/ci-cover.png","mm-cover":"media/mm-hero.png","mm-hero":"media/mm-hero.png","mz-loading":"media/mz-loading.png","mz-home":"media/mz-home.png","mz-play":"media/mz-play.png","mz-bossscreen":"media/mz-bossscreen.png","mz-worlds":"media/mz-worlds.png","mz-boss-yooly":"media/mz-boss-yooly.png","mz-boss-shichika":"media/mz-boss-shichika.png","mz-boss-moezoe":"media/mz-boss-moezoe.png","mz-boss-ginger":"media/mz-boss-ginger.png","mz-ba-before":"media/mz-yooly-drawing.png","mz-ba-after":"media/mz-yooly-blender.png","mz-p2a":"media/mz-mutchup-normal.png","mz-p2b":"media/mz-mutchup-angry.png","mz-p4":"media/mz-mutchup-darkness.png","mz-p5":"media/mz-maps-grid.png","mz-world-1":"media/mz-world-castle.png","mz-world-2":"media/mz-world-reef.png","mz-world-3":"media/mz-world-dunes.png","mz-world-4":"media/mz-world-frost.png","mz-world-5":"media/mz-world-forest.png","mz-world-6":"media/mz-world-volcano.png","mz-world-7":"media/mz-world-darkness.png","mz-world-8":"media/mz-world-space.png","mz-world-9":"media/mz-world-crypt.png","mz-world-10":"media/mz-world-cozmo.png"};
+
+const chars=[["fox","Fox","Charming and quick, in a burgundy waistcoat."],["guard","Guard","The bulldog. Stubborn, loud, hard to bluff."],["bull","Bull","All muscle, no patience."],["eagle","Eagle","Sharp-eyed and watching every card."],["panda","Panda","Easy-going, until you take his set."],["shark","Shark","Smooth talker in a burgundy jacket."]];
+const worlds=["Castle Keep","Sunken Reef","Scorched Dunes","Frostbite Caves","Whisper Forest","Volcano","Darkness","Space","Wraith Crypt","Cozmo element room"];
+const bosses=[["yooly","Yooly","King of the Deep","Sees through every fish and drags you with a tidal spell while he stands still. Swim against the pull."],["shichika","Shichika","Chain hook","His chain hook flies straight through walls. Nowhere is safe cover."],["moezoe","MoeZoe","The Wraith King","Raises 5 skeletons that slow you but never hurt. Each sword you grab destroys one for good, and he grows weaker and slower."],["ginger","Ginger","Volcano","Burns at the heart of the Volcano, the hottest world in the maze."]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>';
+const slot=(k,r,l)=>{const src=MEDIA[k];let inner;
+  if(!src)inner=`<div class="ph">${icon}<span>${esc(l)}</span></div>`;
+  else if(/\.(mp4|webm|mov)$/i.test(src))inner=`<video src="${esc(src)}" autoplay muted loop playsinline aria-label="${esc(l)}"></video>`;
+  else inner=`<img src="${esc(src)}" alt="${esc(l)}" loading="lazy">`;
+  return `<figure class="slot${src?' full':''}" style="aspect-ratio:${r}">${inner}</figure>`};
+document.getElementById("mzw").innerHTML=worlds.map((w,i)=>`<div class="ch">${slot("mz-world-"+(i+1),"4/3",w+" map")}<h3>${w}</h3></div>`).join("");
+document.getElementById("mzb").innerHTML=bosses.map(([k,n,t,d])=>`<article>${slot("mz-boss-"+k,"1/1",n)}<div><small>${t}</small><h3>${n}</h3><p>${d}</p></div></article>`).join("");
+for(const el of document.querySelectorAll("[data-slot]"))el.outerHTML=slot(el.dataset.slot,el.dataset.r,el.dataset.l);
+for(const b of document.querySelectorAll("[data-rail]"))b.addEventListener("click",()=>{const r=document.getElementById(b.dataset.rail);r.scrollBy({left:+b.dataset.d*r.clientWidth*.8,behavior:"smooth"})});
+
+/* Drawn scenes */
+const cardScene=(w,h,id)=>{const cx=w/2;return `<defs><radialGradient id="lg${id}" cx=".5" cy=".3" r=".9"><stop offset="0" stop-color="#3b2326"/><stop offset="1" stop-color="#140c0e"/></radialGradient><radialGradient id="tw${id}" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#7a4528"/><stop offset="1" stop-color="#3d2014"/></radialGradient></defs>
+<rect width="${w}" height="${h}" fill="url(#lg${id})"/><ellipse cx="${cx}" cy="${h}" rx="${w*.52}" ry="${h*.38}" fill="#0b0607" opacity=".6"/><ellipse cx="${cx}" cy="${h*.95}" rx="${w*.47}" ry="${h*.33}" fill="url(#tw${id})"/>
+<ellipse cx="${cx}" cy="${h*.95}" rx="${w*.41}" ry="${h*.275}" fill="none" stroke="#e8b95a" stroke-width="3" stroke-dasharray="2 9"/><ellipse cx="${cx}" cy="${h*.95}" rx="${w*.37}" ry="${h*.245}" fill="none" stroke="#e8b95a" stroke-width="1.5" opacity=".7"/>
+<g transform="translate(${cx} ${h*.62}) scale(${h/400})">${[["-24","-50","0","&#9829;","#ff7a59"],["-8","-14","-8","&#9824;","#1c1416"],["8","22","-8","&#9830;","#ff7a59"],["24","56","0","&#9827;","#1c1416"]].map(([r,x,y,s,c])=>`<g transform="rotate(${r}) translate(${x} ${y})"><rect x="-38" y="-56" width="76" height="112" rx="9" fill="#f6ede4"/><rect x="-32" y="-50" width="64" height="100" rx="6" fill="none" stroke="#e8b95a" stroke-width="1.5"/><text y="10" text-anchor="middle" font-size="36" fill="${c}">${s}</text></g>`).join("")}</g>`};
+const mazeScene=(C,R,S,id,sd)=>{let seed=sd;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const vis=[...Array(R)].map(()=>Array(C).fill(false)),open=new Set(),st=[[0,0]];vis[0][0]=true;
+  while(st.length){const [x,y]=st[st.length-1];const n=[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>[x+a,y+b]).filter(([a,b])=>a>=0&&b>=0&&a<C&&b<R&&!vis[b][a]);
+    if(!n.length){st.pop();continue}const [nx,ny]=n[Math.floor(rnd()*n.length)];vis[ny][nx]=true;open.add([x,y,nx,ny].join());open.add([nx,ny,x,y].join());st.push([nx,ny])}
+  let p="";for(let y=0;y<R;y++)for(let x=0;x<C;x++){if(x<C-1&&!open.has([x,y,x+1,y].join()))p+=`M${(x+1)*S} ${y*S}v${S}`;if(y<R-1&&!open.has([x,y,x,y+1].join()))p+=`M${x*S} ${(y+1)*S}h${S}`}
+  const W=C*S,H=R*S,k=S/40;const key=(x,y)=>`<g transform="translate(${x*S+S/2} ${y*S+S/2}) scale(${k})"><circle cx="-5" r="7" fill="none" stroke="#cdb48a" stroke-width="3"/><path d="M2 0h12M10 0v6M14 0v5" stroke="#cdb48a" stroke-width="3" stroke-linecap="round"/></g>`;
+  const bx=Math.floor(C*.6)*S+S/2,by=Math.floor(R*.55)*S+S/2;
+  return `<defs><linearGradient id="sg${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2756"/><stop offset="1" stop-color="#050c1f"/></linearGradient><radialGradient id="eg${id}"><stop offset="0" stop-color="#9dbbe6" stop-opacity=".8"/><stop offset="1" stop-color="#9dbbe6" stop-opacity="0"/></radialGradient><radialGradient id="bg${id}"><stop offset="0" stop-color="#ff7a59" stop-opacity=".55"/><stop offset="1" stop-color="#ff7a59" stop-opacity="0"/></radialGradient></defs>
+<rect width="${W}" height="${H}" fill="url(#sg${id})"/><path d="${p}M0 0H${W}V${H}H0Z" fill="none" stroke="#e9e3d6" stroke-width="${2.2*k}" stroke-linecap="square" opacity=".7"/>
+<circle class="pulse" cx="${W-S/2}" cy="${H-S/2}" r="${S*1.1}" fill="url(#eg${id})"><animate attributeName="r" values="${S*.9};${S*1.3};${S*.9}" dur="2.4s" repeatCount="indefinite"/></circle><rect x="${W-S*.85}" y="${H-S*.85}" width="${S*.7}" height="${S*.7}" rx="${2*k}" fill="#9dbbe6"/>
+${key(Math.floor(C*.2),Math.floor(R*.2))}${key(Math.floor(C*.55),Math.floor(R*.85))}${key(Math.floor(C*.85),Math.floor(R*.1))}
+<circle cx="${bx}" cy="${by}" r="${S*1.8}" fill="url(#bg${id})"/><circle cx="${bx}" cy="${by}" r="${S*.32}" fill="#ff7a59"/><circle cx="${bx}" cy="${by}" r="${S*.14}" fill="#ffd9c9"/>
+<circle cx="${S/2}" cy="${S/2}" r="${9*k}" fill="#f3efe6"/>`};
+const coffeeScene=(w,h)=>`<rect width="${w}" height="${h}" fill="#f5efe6"/><rect width="${w}" height="${h*.09}" fill="#1b1714"/><rect x="${w*.08}" y="${h*.03}" width="${w*.4}" height="${h*.03}" rx="4" fill="#f5efe6" opacity=".9"/>
+<rect x="${w*.06}" y="${h*.12}" width="${w*.88}" height="${h*.36}" rx="16" fill="#e6d7c3"/><path d="M${w*.32} ${h*.16}h${w*.36}l${w*.04} ${h*.29}h-${w*.44}z" fill="#5a3b26"/><rect x="${w*.36}" y="${h*.25}" width="${w*.28}" height="${h*.1}" rx="4" fill="#f5efe6"/><rect x="${w*.4}" y="${h*.28}" width="${w*.2}" height="${h*.015}" fill="#5a3b26"/><rect x="${w*.42}" y="${h*.31}" width="${w*.16}" height="${h*.012}" fill="#b98a5e"/>
+<rect x="${w*.06}" y="${h*.52}" width="${w*.6}" height="${h*.035}" rx="5" fill="#1b1714"/><rect x="${w*.06}" y="${h*.57}" width="${w*.4}" height="${h*.025}" rx="5" fill="#a08c78"/>
+${[0,1].map(i=>`<rect x="${w*.06}" y="${h*(.62+i*.13)}" width="${w*.88}" height="${h*.11}" rx="12" fill="#fff"/><rect x="${w*.1}" y="${h*(.64+i*.13)}" width="${w*.18}" height="${h*.07}" rx="8" fill="${i?'#8a5a3a':'#c49a6c'}"/><rect x="${w*.33}" y="${h*(.65+i*.13)}" width="${w*.36}" height="${h*.02}" rx="4" fill="#1b1714"/><rect x="${w*.33}" y="${h*(.685+i*.13)}" width="${w*.22}" height="${h*.016}" rx="4" fill="#a08c78"/><circle cx="${w*.84}" cy="${h*(.675+i*.13)}" r="${w*.05}" fill="#ff7a59"/>`).join("")}
+<rect x="0" y="${h*.9}" width="${w}" height="${h*.1}" fill="#fff"/>${[.2,.4,.6,.8].map((x,i)=>`<circle cx="${w*x}" cy="${h*.95}" r="${w*.03}" fill="${i?'#cbbba8':'#1b1714'}"/>`).join("")}`;
+const phone=(x,y,w,h,rot,inner,id)=>`<g transform="translate(${x} ${y}) rotate(${rot} ${w/2} ${h/2})"><rect x="8" y="16" width="${w}" height="${h}" rx="${Math.min(w,h)*.12}" fill="#020818" opacity=".55"/><rect width="${w}" height="${h}" rx="${Math.min(w,h)*.12}" fill="#050b1c" stroke="#2a4590" stroke-width="2"/><clipPath id="c${id}"><rect x="${Math.min(w,h)*.05}" y="${Math.min(w,h)*.05}" width="${w-Math.min(w,h)*.1}" height="${h-Math.min(w,h)*.1}" rx="${Math.min(w,h)*.08}"/></clipPath><g clip-path="url(#c${id})"><g transform="translate(${Math.min(w,h)*.05} ${Math.min(w,h)*.05})">${inner}</g></g></g>`;
+const cover=(id,key,draw,label)=>{const el=document.getElementById(id);el.outerHTML=MEDIA[key]?slot(key,key==="mm-cover"?"1590/850":"16/10",label):`<svg viewBox="0 0 640 400" aria-hidden="true">${draw}</svg>`};
+cover("mmcover","mm-cover",cardScene(640,400,"c"),"M&M, The Card Lounge");
+
+/* Lightbox: click any picture to see it at full resolution */
+const lb=document.getElementById("lb"),lbi=lb.querySelector("img");
+document.addEventListener("click",e=>{const im=e.target.closest(".slot img,.dev img");if(!im)return;e.preventDefault();lbi.src=im.currentSrc||im.src;lbi.alt=im.alt;lb.classList.add("on")});
+lb.addEventListener("click",()=>{lb.classList.remove("on");lbi.removeAttribute("src")});
+addEventListener("keydown",e=>{if(e.key==="Escape")lb.classList.remove("on")});
+/* Routing */
+const views=["home","maze-run"];
+const route=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:"home";
+  for(const id of views)document.getElementById(id).classList.toggle("on",id===v);
+  if(views.includes(h))window.scrollTo({top:0,behavior:"instant"});else if(h){const t=document.getElementById(h);if(t)t.scrollIntoView()}};
+addEventListener("hashchange",route);route();
+}
+</script>
+</body>
+</html>
